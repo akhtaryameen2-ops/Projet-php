@@ -32,26 +32,7 @@
             <li><a class="nav-link <?php if ($nav === "soustraction"): ?>active<?php endif; ?>" href="#">Soustraction</a></li>
             <li><a class="nav-link <?php if ($nav === "profile"): ?>active<?php endif; ?>" href="#">Mon Profile</a></li>
         </ul>
-        <ul >
-                        <?php 
-                        if (!is_connected()) {?>
-                            <li class="nav-item <?php if ($nav === "login"): ?> active <?php endif ?>">
-                            <a class="nav-link" href="login">Login</a>
-                        </li>
-                        <?php
-                        };
-                        
-                        
-                        ?>
-                         <?php 
-                        if (is_connected()) {?>
-                        <li class="nav-item">
-                            <a class="nav-link" href="logout">Logout</a>
-                        </li>
-                        <?php
-                        };
-                        ?>
-                    </ul>
+       
     </nav>
 </header>
     

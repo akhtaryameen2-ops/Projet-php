@@ -2,7 +2,7 @@
 session_start();
 $titlte = "Addition";
 $nav = "Addition";
-//  require "header.php";
+ require "./includes/header.php";
 if (!isset($_SESSION['historique_additions'])) {
     $_SESSION['historique_additions'] = [];
 }
