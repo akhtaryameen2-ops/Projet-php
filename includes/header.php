@@ -26,7 +26,7 @@
             <li><a <?php if ($nav === "home"): ?>active<?php endif; ?> href="#" >Home</a></li>
             <li><a class="nav-link <?php if ($nav === "debug"): ?>active<?php endif; ?>" href="#">Debug</a></li>
             <li><a class="nav-link <?php if ($nav === "reset"): ?>active<?php endif; ?>" href="#">Reset</a></li>
-            <li><a class="nav-link <?php if ($nav === "addition"): ?>active<?php endif; ?>" href="#">Addition</a></li>
+            <li><a class="nav-link <?php if ($nav === "addition"): ?>active<?php endif; ?>" href="../addition.php">Addition</a></li>
             <li><a class="nav-link <?php if ($nav === "multiplication"): ?>active<?php endif; ?>" href="#">Multiplication</a></li>
             <li><a class="nav-link <?php if ($nav === "division"): ?>active<?php endif; ?>" href="#">Division</a></li>
             <li><a class="nav-link <?php if ($nav === "soustraction"): ?>active<?php endif; ?>" href="#">Soustraction</a></li>
