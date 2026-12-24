@@ -7,7 +7,7 @@ if (!isset($_SESSION['historique_additions'])) {
     $_SESSION['historique_additions'] = [];
 }
 if (isset($_POST['effacer'])) {
-    unset($_SESSION['historique']);
+    unset($_SESSION['historique_additions']);
     unset($_SESSION['dernier_resultat']);
     $_SESSION['historique_additions'] = [];
     
@@ -28,7 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && !isset($_POST['effacer'])) {
         $somme = $num1 + $num2;
 
         $_SESSION['dernier_resultat'] = $somme;
-        $_SESSION['historique'][] = "$num1 + $num2 = $somme";
+        $_SESSION['historique_additions'][] = "$num1 + $num2 = $somme";
     }
 }
 ?>
@@ -49,14 +49,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && !isset($_POST['effacer'])) {
 endif;
 ?>
 
-<?php if (isset($_SESSION['dernier_resultat']) && !empty($_SESSION['historique'])): ?>
+<?php if (isset($_SESSION['dernier_resultat']) && !empty($_SESSION['historique_additions'])): ?>
     Réponse : <?= $_SESSION['dernier_resultat'] ?>
 <?php endif; ?>
 
-<?php if (!empty($_SESSION['historique'])): ?>
+<?php if (!empty($_SESSION['historique_additions'])): ?>
     <h3>Résultats sauvegardés :</h3>
     <ul>
-        <?php foreach ($_SESSION['historique'] as $calcul): ?>
+        <?php foreach ($_SESSION['historique_additions'] as $calcul): ?>
             <li><?= $calcul ?></li>
         <?php endforeach ?>
     </ul>
