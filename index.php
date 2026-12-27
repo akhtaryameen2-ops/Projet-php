@@ -3,6 +3,7 @@
     $_SESSION['role']='admin';
     $title = "Page d'accueil";
     $nav = "index";
+    require_once "./config/database.php";
     require "./includes/header.php";
 ?>
 <main>
