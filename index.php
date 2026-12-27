@@ -8,7 +8,7 @@
 <main>
     <h1>HOME</h1>
 
-    <div class="ccard">
+    <div class="card">
         <div class="top">
             <img src="" alt="">
         </div>
@@ -17,7 +17,9 @@
             <p>descriptions</p>
         </div>
     </div>
-    
+    <?php
+    echo "Yameen";
+    ?>
 </main>
 <!-- a. Une Page d’accueil avec comme titre Home avec une image, un titre et une petite
 description. (N’importe quel sujet) -->

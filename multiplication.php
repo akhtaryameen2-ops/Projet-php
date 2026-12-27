@@ -1,7 +1,7 @@
 <?php
 session_start();
-$titlte = "Addition";
-$nav = "Addition";
+$titlte = "Multiplication";
+$nav = "Multiplication";
  require "./includes/header.php";
 if (!isset($_SESSION['historique_multiplication'])) {
     $_SESSION['historique_multiplication'] = [];
@@ -32,15 +32,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && !isset($_POST['effacer'])) {
     }
 }
 ?>
-<h1>Addition</h1>
+<h1>Multiplication</h1>
 <p>Entrez 2 nombres</p>
 
-<form action="./addition.php" method="POST">
+<form action="./multiplication.php" method="POST">
     <input type="number" step="any" id="nombre1" name="nombre1" placeholder="Entre le premier nombre" require>
 
     <input type="number" step="any" id="nombre2" name="nombre2" placeholder="Entre le deuxieme nombre" require>
 
-    <button type="submit">Additionner</button>
+    <button type="submit">Multiplier</button>
 </form>
 
 <?php if ($erreur !== null):
@@ -65,3 +65,8 @@ endif;
         <button type="reset" name="effacer" class="btn-clear">Effacer la sauvegarde</button>
     </form>
 <?php endif; ?>
+
+<!-- e. Une page Multiplication avec comme titre Multiplication qui aura un formulaire qui fera une
+multiplication entre 2 nombres introduis au clavier et qui affichera la réponse. Attention on
+ne pourra introduire que des numéros. Je veux que le résultat de la multiplication soit
+sauvegardé. Cette page doit contenir une partie RUST -->

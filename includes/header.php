@@ -45,15 +45,8 @@ Créez un site avec 19 pages différentes. Prenez le footer et header que vous v
 
 
 
-e. Une page Multiplication avec comme titre Multiplication qui aura un formulaire qui fera une
-multiplication entre 2 nombres introduis au clavier et qui affichera la réponse. Attention on
-ne pourra introduire que des numéros. Je veux que le résultat de la multiplication soit
-sauvegardé. Cette page doit contenir une partie RUST
-f. Une page Division avec comme titre Division qui aura un formulaire qui fera une division
-entre 2 nombres introduis au clavier et qui affichera la réponse. Attention on ne pourra
-introduire que des numéros. ATTENTION si vous introduisez 0 en tant que diviseur, il doit
-vous afficher un message comme quoi vous ne pouvez pas faire une division par 0. Je veux
-que le résultat de la division soit sauvegardé. Mettez une boucle infini caché
+
+
 g. Une page Soustraction avec comme titre Soustraction qui aura un formulaire qui fera une
 soustraction entre 2 nombres introduis au clavier et qui affichera la réponse. Attention on ne
 pourra introduire que des numéros. Je veux que le résultat de la soustraction soit
