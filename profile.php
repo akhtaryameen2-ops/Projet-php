@@ -6,3 +6,15 @@ if (!isset($_SESSION["connected"]) || $_SESSION["connected"] !== true) {
    exit;
    
 }
+?>
+<h2>Bienvenue <?=  htmlspecialchars($_SESSION["user"]["prenom"]) ?> !</h2>
+<p>Voici ton espace personnel.</p>
+
+<h3>Informations personnelles</h3>
+<ul>
+    <li>Identifiant : <?= htmlspecialchars((string)$_SESSION["user"]["id"]) ?></li>
+    <li>Prénom : <?= htmlspecialchars($_SESSION["user"]["prenom"]) ?></li>
+</ul>
+
+
+
