@@ -10,7 +10,7 @@ try {
 
     $pdo = new PDO($dsn, $username, $password);
 
-    echo "Connexion réussie !\n";
+    echo "Connexion réussie !";
 
 } catch (PDOException $e) {
 
