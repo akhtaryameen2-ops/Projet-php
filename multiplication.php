@@ -84,4 +84,4 @@ $historique = $requete->fetchAll(PDO::FETCH_ASSOC);
 <!-- e. Une page Multiplication avec comme titre Multiplication qui aura un formulaire qui fera une
 multiplication entre 2 nombres introduis au clavier et qui affichera la réponse. Attention on
 ne pourra introduire que des numéros. Je veux que le résultat de la multiplication soit
-sauvegardé. Cette page doit contenir une partie RUST -->
+sauvegardé. Cette page doit contenir une partie RUST. -->
