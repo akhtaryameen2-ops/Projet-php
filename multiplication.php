@@ -1,17 +1,22 @@
 <?php
 session_start();
-$titlte = "Multiplication";
-$nav = "Multiplication";
- require "./includes/header.php";
-if (!isset($_SESSION['historique_multiplication'])) {
-    $_SESSION['historique_multiplication'] = [];
+require_once "./config/database.php";
+if (!isset($_SESSION["connected"]) || $_SESSION["connected"] !== true) {
+    header("Location: login.php");
+    exit;
 }
-if (isset($_POST['effacer'])) {
-    unset($_SESSION['historique_multiplication']);
-    unset($_SESSION['dernier_resultat']);
-    $_SESSION['historique_multiplication'] = [];
-    
+
+
+$title = "Multiplication";
+$nav = "multiplication";
+
+
+
+if (isset($_POST['effacer'])) {   
+$requete = $pdo->prepare("DELETE FROM operations WHERE utilisateur_id =?");
+$requete->execute([$_SESSION["user"]["id"]]);  
 }
+
 $erreur = null;
 $nombre1 = '';
 $nombre2 = '';
@@ -25,20 +30,26 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && !isset($_POST['effacer'])) {
     } else {
         $num1 = (float)$nombre1;
         $num2 = (float)$nombre2;
-        $somme = $num1 * $num2;
+        $resultat = $num1 * $num2;
 
-        $_SESSION['dernier_resultat'] = $somme;
-        $_SESSION['historique_multiplication'][] = "$num1 * $num2 = $somme";
+        $requete = $pdo->prepare("INSERT INTO operations(utilisateur_id,operation,nombre1,nombre2,resultat) VALUES(?,?,?,?,?)");
+        $requete->execute([$_SESSION["user"]["id"], "soustraction",$num1,$num2,$resultat]);
+
+        $requete = $pdo->prepare("UPDATE statistiques
+        SET total_operations = total_operations + 1
+        WHERE utilisateur_id = ?");
+        $requete->execute([$_SESSION["user"]["id"]]);
     }
 }
+require "./includes/header.php";
 ?>
 <h1>Multiplication</h1>
 <p>Entrez 2 nombres</p>
 
-<form action="./multiplication.php" method="POST">
-    <input type="number" step="any" id="nombre1" name="nombre1" placeholder="Entre le premier nombre" require>
+<form action="" method="POST">
+    <input type="number" step="any" id="nombre1" name="nombre1" placeholder="Entre le premier nombre" required>
 
-    <input type="number" step="any" id="nombre2" name="nombre2" placeholder="Entre le deuxieme nombre" require>
+    <input type="number" step="any" id="nombre2" name="nombre2" placeholder="Entre le deuxieme nombre" required>
 
     <button type="submit">Multiplier</button>
 </form>
@@ -47,24 +58,28 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && !isset($_POST['effacer'])) {
     echo $erreur;
 
 endif;
+ $requete = $pdo->prepare("SELECT * FROM operations WHERE utilisateur_id =?");
+$requete->execute([$_SESSION["user"]["id"]]);
+$historique = $requete->fetchAll(PDO::FETCH_ASSOC);
 ?>
-
-<?php if (isset($_SESSION['dernier_resultat']) && !empty($_SESSION['historique_multiplication'])): ?>
-    Réponse : <?= $_SESSION['dernier_resultat'] ?>
-<?php endif; ?>
-
-<?php if (!empty($_SESSION['historique_multiplication'])): ?>
-    <h3>Résultats sauvegardés :</h3>
-    <ul>
-        <?php foreach ($_SESSION['historique_multiplication'] as $calcul): ?>
-            <li><?= $calcul ?></li>
-        <?php endforeach ?>
-    </ul>
-
+<ul>
+<?php foreach ($historique as $value) : ?> 
+    <li>
+        <?=  htmlspecialchars($value["nombre1"]) ?>
+        x
+        <?=  htmlspecialchars($value["nombre2"]) ?>
+        =
+        <?=  htmlspecialchars($value["resultat"]) ?>
+    </li>
+    <?php endforeach; ?>
+</ul>
+<?php if (!empty($historique)): ?>
     <form method="POST" action="">
-        <button type="reset" name="effacer" class="btn-clear">Effacer la sauvegarde</button>
+        <button type="submit" name="effacer" class="btn-clear">Effacer la sauvegarde</button>
     </form>
 <?php endif; ?>
+
+    
 
 <!-- e. Une page Multiplication avec comme titre Multiplication qui aura un formulaire qui fera une
 multiplication entre 2 nombres introduis au clavier et qui affichera la réponse. Attention on
