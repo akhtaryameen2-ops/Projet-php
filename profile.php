@@ -8,6 +8,22 @@ if (!isset($_SESSION["connected"]) || $_SESSION["connected"] !== true) {
 $title = "Profile";
 $nav = "profile";
 require_once "./config/database.php";
+$requete = $pdo->prepare("
+    SELECT o.*
+    FROM operations o
+    WHERE o.utilisateur_id = ?
+    AND o.operation IN ('addition', 'soustraction', 'multiplication', 'division')
+    AND o.id = (
+        SELECT MAX(o2.id)
+        FROM operations o2
+        WHERE o2.utilisateur_id = o.utilisateur_id
+        AND o2.operation = o.operation
+    )
+");
+
+$requete->execute([$_SESSION["user"]["id"]]);
+$dernieres_operations = $requete->fetchAll(PDO::FETCH_ASSOC);
+
 require "./includes/header.php";
 ?>
 <h2>Bienvenue <?=  htmlspecialchars($_SESSION["user"]["prenom"]) ?> !</h2>
@@ -27,3 +43,27 @@ $total_operations = $requete->fetch(PDO::FETCH_ASSOC);
 ?>
 <?=  htmlspecialchars($total_operations["total_operations"])?>
 <p>Opérations mathématiques effectuées au total</p>
+
+<?php
+
+if (!empty($dernieres_operations)) {
+    foreach ($dernieres_operations as $operation) {
+    $signe = null;
+    if ($operation["operation"] === "addition") {
+    $signe = " + ";
+}elseif ($operation["operation"] === "soustraction") {
+    $signe = " - ";
+}elseif ($operation["operation"] === "multiplication") {
+    $signe = " x ";
+}elseif ($operation["operation"] === "division") {
+    $signe = " / ";
+}
+    echo htmlspecialchars($operation["operation"])." : ".htmlspecialchars((string)$operation["nombre1"]).$signe.htmlspecialchars((string)$operation["nombre2"])." = ".htmlspecialchars((string)$operation["resultat"]); 
+    ?> <br>
+    
+<?php
+
+}
+}else {
+    echo"Aucune opération effectuée";
+}
