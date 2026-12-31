@@ -27,7 +27,7 @@ if (isset($_POST["prenom"], $_POST["password"])) {
         $erreur = "Identifiant ou mot de passe incorrect.";
     }
 }
-// require "header.php";
+require "includes/header.php";
 ?>
 <form action="" method="post">
 <fieldset>

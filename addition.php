@@ -1,17 +1,22 @@
 <?php
 session_start();
-$titlte = "Addition";
-$nav = "Addition";
- require "./includes/header.php";
-if (!isset($_SESSION['historique_additions'])) {
-    $_SESSION['historique_additions'] = [];
+require_once "./config/database.php";
+if (!isset($_SESSION["connected"]) || $_SESSION["connected"] !== true) {
+    header("Location: login.php");
+    exit;
 }
-if (isset($_POST['effacer'])) {
-    unset($_SESSION['historique_additions']);
-    unset($_SESSION['dernier_resultat']);
-    $_SESSION['historique_additions'] = [];
-    
+
+
+$title = "Addition";
+$nav = "addition";
+
+
+
+if (isset($_POST['effacer'])) {   
+$requete = $pdo->prepare("DELETE FROM operations WHERE utilisateur_id =?");
+$requete->execute([$_SESSION["user"]["id"]]);  
 }
+
 $erreur = null;
 $nombre1 = '';
 $nombre2 = '';
@@ -27,18 +32,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && !isset($_POST['effacer'])) {
         $num2 = (float)$nombre2;
         $somme = $num1 + $num2;
 
-        $_SESSION['dernier_resultat'] = $somme;
-        $_SESSION['historique_additions'][] = "$num1 + $num2 = $somme";
+        $requete = $pdo->prepare("INSERT INTO operations(utilisateur_id,operation,nombre1,nombre2,resultat) VALUES(?,?,?,?,?)");
+        $requete->execute([$_SESSION["user"]["id"], "addition",$num1,$num2,$somme]);
     }
 }
+require "./includes/header.php";
 ?>
 <h1>Addition</h1>
 <p>Entrez 2 nombres</p>
 
 <form action="./addition.php" method="POST">
-    <input type="number" step="any" id="nombre1" name="nombre1" placeholder="Entre le premier nombre" require>
+    <input type="number" step="any" id="nombre1" name="nombre1" placeholder="Entre le premier nombre" required>
 
-    <input type="number" step="any" id="nombre2" name="nombre2" placeholder="Entre le deuxieme nombre" require>
+    <input type="number" step="any" id="nombre2" name="nombre2" placeholder="Entre le deuxieme nombre" required>
 
     <button type="submit">Additionner</button>
 </form>
@@ -47,24 +53,29 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && !isset($_POST['effacer'])) {
     echo $erreur;
 
 endif;
+ $requete = $pdo->prepare("SELECT * FROM operations WHERE utilisateur_id =?");
+$requete->execute([$_SESSION["user"]["id"]]);
+$historique = $requete->fetchAll(PDO::FETCH_ASSOC);
 ?>
-
-<?php if (isset($_SESSION['dernier_resultat']) && !empty($_SESSION['historique_additions'])): ?>
-    Réponse : <?= $_SESSION['dernier_resultat'] ?>
-<?php endif; ?>
-
-<?php if (!empty($_SESSION['historique_additions'])): ?>
-    <h3>Résultats sauvegardés :</h3>
-    <ul>
-        <?php foreach ($_SESSION['historique_additions'] as $calcul): ?>
-            <li><?= $calcul ?></li>
-        <?php endforeach ?>
-    </ul>
-
+<ul>
+<?php foreach ($historique as $value) : ?> 
+    <li>
+        <?=  htmlspecialchars($value["nombre1"]) ?>
+        +
+        <?=  htmlspecialchars($value["nombre2"]) ?>
+        =
+        <?=  htmlspecialchars($value["resultat"]) ?>
+    </li>
+    <?php endforeach; ?>
+</ul>
+<?php if (!empty($historique)): ?>
     <form method="POST" action="">
-        <button type="reset" name="effacer" class="btn-clear">Effacer la sauvegarde</button>
+        <button type="submit" name="effacer" class="btn-clear">Effacer la sauvegarde</button>
     </form>
 <?php endif; ?>
+
+    
+
 
 
 <!-- d. Une page Addition avec comme titre Addition qui aura un formulaire qui fera une addition

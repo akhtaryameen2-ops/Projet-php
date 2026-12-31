@@ -1,8 +1,9 @@
 <?php
 session_start();
-$_SESSION = ['users'];
+$_SESSION = [];
 session_destroy();
-
-header('Location: login.php');
+$title = "Logout";
+$nav = "logout";
+header('Location: ./login.php');
 exit;
 ?>

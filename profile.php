@@ -1,11 +1,13 @@
 <?php
 session_start();
-
 if (!isset($_SESSION["connected"]) || $_SESSION["connected"] !== true) {
    header("Location: login.php");
    exit;
    
 }
+$title = "Profile";
+$nav = "profile";
+require "./includes/header.php";
 ?>
 <h2>Bienvenue <?=  htmlspecialchars($_SESSION["user"]["prenom"]) ?> !</h2>
 <p>Voici ton espace personnel.</p>
