@@ -1,21 +1,25 @@
 <?php
 session_start();
-$titlte = "Division";
-$nav = "Division";
- require "./includes/header.php";
-if (!isset($_SESSION['historique_division'])) {
-    $_SESSION['historique_division'] = [];
+require_once "./config/database.php";
+if (!isset($_SESSION["connected"]) || $_SESSION["connected"] !== true) {
+    header("Location: login.php");
+    exit;
 }
-if (isset($_POST['effacer'])) {
-    unset($_SESSION['historique_division']);
-    unset($_SESSION['dernier_resultat']);
-    $_SESSION['historique_division'] = [];
-    
+
+
+$title = "Division";
+$nav = "division";
+
+
+
+if (isset($_POST['effacer'])) {   
+$requete = $pdo->prepare("DELETE FROM operations WHERE utilisateur_id =?");
+$requete->execute([$_SESSION["user"]["id"]]);  
 }
+
 $erreur = null;
 $nombre1 = '';
 $nombre2 = '';
-
 if ($_SERVER["REQUEST_METHOD"] === "POST" && !isset($_POST['effacer'])) {
     $nombre1 = trim($_POST['nombre1'] ?? '');
     $nombre2 = trim($_POST['nombre2'] ?? '');
@@ -23,28 +27,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && !isset($_POST['effacer'])) {
         $erreur = "Veuillez obligatoirement remplir les deux champs.";
     } elseif (!is_numeric($nombre1) || !is_numeric($nombre2)) {
         $erreur = "Erreur : vous ne pouvez introduire que des numéros.";
-    }else {
+    } elseif ((float)$nombre2 == 0) {
+        $erreur = "Erreur : vous ne pouvez pas diviser par 0.";
+    }
+    else {
         $num1 = (float)$nombre1;
         $num2 = (float)$nombre2;
-        if ($num2 === 0) {
-            $erreur = "Vous pouvez pas faire de division par 0";
-        }else {
-            $somme = $num1 / $num2;
-            $_SESSION['dernier_resultat'] = $somme;
-            $_SESSION['historique_division'][] = "$num1 / $num2 = $somme";
-        }
-        
-        
+        $resultat = $num1 / $num2;
+
+        $requete = $pdo->prepare("INSERT INTO operations(utilisateur_id,operation,nombre1,nombre2,resultat) VALUES(?,?,?,?,?)");
+        $requete->execute([$_SESSION["user"]["id"], "diviser",$num1,$num2,$resultat]);
+
+        $requete = $pdo->prepare("UPDATE statistiques
+        SET total_operations = total_operations + 1
+        WHERE utilisateur_id = ?");
+        $requete->execute([$_SESSION["user"]["id"]]);
     }
 }
+require "./includes/header.php";
 ?>
 <h1>Division</h1>
 <p>Entrez 2 nombres</p>
 
-<form action="./division.php" method="POST">
-    <input type="number" step="any" id="nombre1" name="nombre1" placeholder="Entre le premier nombre" require>
+<form action="" method="POST">
+    <input type="number" step="any" id="nombre1" name="nombre1" placeholder="Entre le premier nombre" required>
 
-    <input type="number" step="any" id="nombre2" name="nombre2" placeholder="Entre le deuxieme nombre" require>
+    <input type="number" step="any" id="nombre2" name="nombre2" placeholder="Entre le deuxieme nombre" required>
 
     <button type="submit">Division</button>
 </form>
@@ -53,24 +61,27 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && !isset($_POST['effacer'])) {
     echo $erreur;
 
 endif;
+ $requete = $pdo->prepare("SELECT * FROM operations WHERE utilisateur_id =?");
+$requete->execute([$_SESSION["user"]["id"]]);
+$historique = $requete->fetchAll(PDO::FETCH_ASSOC);
 ?>
-
-<?php if (isset($_SESSION['dernier_resultat']) && !empty($_SESSION['historique_division'])): ?>
-    Réponse : <?= $_SESSION['dernier_resultat'] ?>
-<?php endif; ?>
-
-<?php if (!empty($_SESSION['historique_division'])): ?>
-    <h3>Résultats sauvegardés :</h3>
-    <ul>
-        <?php foreach ($_SESSION['historique_division'] as $calcul): ?>
-            <li><?= $calcul ?></li>
-        <?php endforeach ?>
-    </ul>
-
+<ul>
+<?php foreach ($historique as $value) : ?> 
+    <li>
+        <?=  htmlspecialchars($value["nombre1"]) ?>
+        :
+        <?=  htmlspecialchars($value["nombre2"]) ?>
+        =
+        <?=  htmlspecialchars($value["resultat"]) ?>
+    </li>
+    <?php endforeach; ?>
+</ul>
+<?php if (!empty($historique)): ?>
     <form method="POST" action="">
-        <button type="reset" name="effacer" id="effacer" class="btn-clear">Effacer la sauvegarde</button>
+        <button type="submit" name="effacer" class="btn-clear">Effacer la sauvegarde</button>
     </form>
 <?php endif; ?>
+
 
 <!-- f. Une page Division avec comme titre Division qui aura un formulaire qui fera une division
 entre 2 nombres introduis au clavier et qui affichera la réponse. Attention on ne pourra

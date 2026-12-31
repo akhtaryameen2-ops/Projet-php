@@ -28,8 +28,8 @@
             <li><a class="nav-link <?php if ($nav === "debug"): ?>active<?php endif; ?>" href="#">Debug</a></li>
             <li><a class="nav-link <?php if ($nav === "logout"): ?>active<?php endif; ?>" href="../exophpvac/logout.php">Logout</a></li>
             <li><a class="nav-link <?php if ($nav === "addition"): ?>active<?php endif; ?>" href="../exophpvac/addition.php">Addition</a></li>
-            <li><a class="nav-link <?php if ($nav === "multiplication"): ?>active<?php endif; ?>" href="#">Multiplication</a></li>
-            <li><a class="nav-link <?php if ($nav === "division"): ?>active<?php endif; ?>" href="#">Division</a></li>
+            <li><a class="nav-link <?php if ($nav === "multiplication"): ?>active<?php endif; ?>" href="../exophpvac/multiplication.php">Multiplication</a></li>
+            <li><a class="nav-link <?php if ($nav === "division"): ?>active<?php endif; ?>" href="../exophpvac/division.php">Division</a></li>
             <li><a class="nav-link <?php if ($nav === "soustraction"): ?>active<?php endif; ?>" href="../exophpvac/soustraction.php">Soustraction</a></li>
             <li><a class="nav-link <?php if ($nav === "profile"): ?>active<?php endif; ?>" href="../exophpvac/profile.php">Mon Profile</a></li>
             <li><a class="nav-link <?php if ($nav === "login"): ?>active<?php endif; ?>" href="../exophpvac/login.php">login</a></li>
