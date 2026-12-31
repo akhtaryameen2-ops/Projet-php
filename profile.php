@@ -7,6 +7,7 @@ if (!isset($_SESSION["connected"]) || $_SESSION["connected"] !== true) {
 }
 $title = "Profile";
 $nav = "profile";
+require_once "./config/database.php";
 require "./includes/header.php";
 ?>
 <h2>Bienvenue <?=  htmlspecialchars($_SESSION["user"]["prenom"]) ?> !</h2>
@@ -19,4 +20,10 @@ require "./includes/header.php";
 </ul>
 
 
-
+<?php 
+$requete = $pdo->prepare("SELECT * FROM statistiques WHERE utilisateur_id =?");
+$requete->execute([$_SESSION["user"]["id"]]);
+$total_operations = $requete->fetch(PDO::FETCH_ASSOC);
+?>
+<?=  htmlspecialchars($total_operations["total_operations"])?>
+<p>Opérations mathématiques effectuées au total</p>
