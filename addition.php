@@ -33,6 +33,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && !isset($_POST['effacer'])) {
         $somme = $num1 + $num2;
 
         $requete = $pdo->prepare("INSERT INTO operations(utilisateur_id,operation,nombre1,nombre2,resultat) VALUES(?,?,?,?,?)");
+        
+        $requete->execute([$_SESSION["user"]["id"], "addition",$num1,$num2,$somme]);
+
+        $requete = $pdo->prepare("INSERT INTO historique_permanent(utilisateur_id,operation,nombre1,nombre2,resultat) VALUES(?,?,?,?,?)");
+        
         $requete->execute([$_SESSION["user"]["id"], "addition",$num1,$num2,$somme]);
 
         $requete = $pdo->prepare("UPDATE statistiques
