@@ -18,3 +18,5 @@
 </body>
 
 </html>
+
+<!-- l. (Facile) Affichez la date et heure/minutes actuelle dans le footer. Avec un logo du brésil -->

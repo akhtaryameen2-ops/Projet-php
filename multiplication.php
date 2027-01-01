@@ -94,4 +94,12 @@ b. (Difficile) Je veux que vous reteniez en mémoire pour chaque opération math
 2 nombres que vous aurez introduit et le résultat. Et que quand vous faites une addition
 et/ou une soustraction et/ou une division et/ou une multiplication. On voit dans votre page
 de profile ces résultats avec comme titre à chaque fois : en rose
-Exemple : Votre dernière division faite, est : nb1 divisé par nb2 donne résultat. Etc…-->
+Exemple : Votre dernière division faite, est : nb1 divisé par nb2 donne résultat. Etc…
+
+g. (Difficile) Je veux que quand vous n’êtes pas connecté, même si vous tapez dans votre
+navigateur le chemin vers une page de calcule, exemple localhost/coursphp/addition.php, il
+vous renvoie vers la page de login. Et il dit le monde est méchant
+
+m. (Facile) Pour chaque page d’opération mathématique je veux une petite image représentant
+le signe de l’opération entre les 2 formulaires des nombres à introduire. Et une image du
+signe égale entre le deuxième formulaire et le formulaire résultat. Rajoute Quito-->

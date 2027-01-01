@@ -25,7 +25,7 @@
     <nav>
         <ul>
             <li><a <?php if ($nav === "home"): ?>active<?php endif; ?> href="#" >Home</a></li>
-            <li><a class="nav-link <?php if ($nav === "debug"): ?>active<?php endif; ?>" href="#">Debug</a></li>
+            <li><a class="nav-link <?php if ($nav === "debug"): ?>active<?php endif; ?>" href="../exophpvac/debug.php">Debug</a></li>
             <li><a class="nav-link <?php if ($nav === "logout"): ?>active<?php endif; ?>" href="../exophpvac/logout.php">Logout</a></li>
             <li><a class="nav-link <?php if ($nav === "addition"): ?>active<?php endif; ?>" href="../exophpvac/addition.php">Addition</a></li>
             <li><a class="nav-link <?php if ($nav === "multiplication"): ?>active<?php endif; ?>" href="../exophpvac/multiplication.php">Multiplication</a></li>

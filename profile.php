@@ -112,4 +112,22 @@ if (empty($historique)) {
 
 <!-- h. Une page Mon profile qui aura comme titre Mon Profile, qui si vous êtes connecté il vous
 dira bienvenu votre prénom dans votre page de profile. Si vous n’êtes pas connecté il vous
-renverra vers la page de login. Ajoute une heure dynamique -->
+renverra vers la page de login. Ajoute une heure dynamique 
+
+h. (Difficile) Je veux que dans la page de Mon profile, on voit le nombre d’opérations
+mathématique que vous avez réussi à faire. C’est-à-dire que si vous faites 4 additions, 2
+multiplications, 1 division et 3 soustractions. Il devra afficher un message en disant vous avez
+fait 10 opérations mathématique. Attention même si on se déconnecte, quand vous vous
+reconnecterez et que vous refaites 3 divisions et 2 multiplications, on verra que vous avez
+fait 15 opérations mathématique. Ce sera donc gardez en mémoire. En ligne
+
+j. (Facile) Rajoutez une petite image de profile, visible dans Mon profile. Image de pied
+
+k. (Facile) Affichez le résultat de vos calcules dans un formulaire. Formulaire qui bouge
+
+n. (Très difficile) Je veux pour finir que vous sauvegardez en mémoire TOUTES les opérations
+mathématiques que vous avez fait. Et qu’on les voit tous dans Mon Profile sous forme d’un
+tableau de 4 colonnes avec comme titres : opérations, nombre 1, nombre 2 et résultat.
+Dans opérations vous mettrez le nom de l’opération. Donc pensez à retenir pour chaque
+opération le nom de l’opération que vous avez fait. Ensuite pour le nombre de ligne de votre
+table ça dépendra bien entendu du nombre d’opération que vous aurez fait.-->
