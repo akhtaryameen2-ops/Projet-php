@@ -67,3 +67,43 @@ if (!empty($dernieres_operations)) {
 }else {
     echo"Aucune opération effectuée";
 }
+
+
+$requete = $pdo->prepare("
+    SELECT * FROM operations
+    WHERE utilisateur_id = ?
+    ORDER BY id DESC
+");
+
+$requete->execute([$_SESSION["user"]["id"]]);
+
+$historique = $requete->fetchAll(PDO::FETCH_ASSOC);
+if (empty($historique)) {
+    echo "Pas d'historique";
+}else {
+?>
+
+<table>
+    <caption>L'historique complet des opérations</caption>
+    <thead>
+        <tr>
+            <th>Opération</th>
+            <th>Nombre 1</th>
+            <th>Nombre 2</th>
+            <th>Résultat</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($historique as $operation): ?> 
+            
+        <tr>
+            <td><?=  htmlspecialchars($operation["operation"]);?></td>
+            <td><?=  htmlspecialchars($operation["nombre1"]);?></td>
+            <td><?=  htmlspecialchars($operation["nombre2"]);?></td>
+            <td><?= htmlspecialchars($operation["resultat"]);?></td>
+        </tr>
+
+        <?php endforeach; ?>
+    </tbody>
+</table>
+<?php } ?>
