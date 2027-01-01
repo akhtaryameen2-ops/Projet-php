@@ -10,12 +10,12 @@ $nav = "profile";
 require_once "./config/database.php";
 $requete = $pdo->prepare("
     SELECT o.*
-    FROM operations o
+    FROM  historique_permanent o
     WHERE o.utilisateur_id = ?
     AND o.operation IN ('addition', 'soustraction', 'multiplication', 'division')
     AND o.id = (
         SELECT MAX(o2.id)
-        FROM operations o2
+        FROM historique_permanent o2
         WHERE o2.utilisateur_id = o.utilisateur_id
         AND o2.operation = o.operation
     )
@@ -44,6 +44,8 @@ $total_operations = $requete->fetch(PDO::FETCH_ASSOC);
 <?=  htmlspecialchars($total_operations["total_operations"])?>
 <p>Opérations mathématiques effectuées au total</p>
 
+
+<h3>Derniers résultats</h3>
 <?php
 
 if (!empty($dernieres_operations)) {
@@ -70,7 +72,7 @@ if (!empty($dernieres_operations)) {
 
 
 $requete = $pdo->prepare("
-    SELECT * FROM operations
+    SELECT * FROM historique_permanent
     WHERE utilisateur_id = ?
     ORDER BY id DESC
 ");
@@ -82,9 +84,9 @@ if (empty($historique)) {
     echo "Pas d'historique";
 }else {
 ?>
-
+<h3>Historique complet</h3>
 <table>
-    <caption>L'historique complet des opérations</caption>
+    
     <thead>
         <tr>
             <th>Opération</th>
