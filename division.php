@@ -86,7 +86,12 @@ $historique = $requete->fetchAll(PDO::FETCH_ASSOC);
     </form>
 <?php endif; ?>
 
-
+<?php 
+// $cpt = 0;
+// while ($cpt != 1) {
+//     echo "Je suis une boucle infinie";
+// }
+?>
 <!-- f. Une page Division avec comme titre Division qui aura un formulaire qui fera une division
 entre 2 nombres introduis au clavier et qui affichera la réponse. Attention on ne pourra
 introduire que des numéros. ATTENTION si vous introduisez 0 en tant que diviseur, il doit
