@@ -47,3 +47,10 @@ require "includes/header.php";
 }
     // require "footer.php";
     ?>
+
+<!-- i. Une page Login avec comme titre Login, qui permettra de vous loguez avec comme login :
+votre prénom et votre mot de passe caché : cfitech. Si vous êtes déjà connecté et que vous
+cliqué sur login il vous redirigera vers votre page de profile. 
+
+a. Quand on est connecté on ne doit pas voir l’onglet Login mais Logout. Et quand on n’est pas
+connecté on ne doit pas voir Logout mais Login. Faire apparaitre un cœur-->

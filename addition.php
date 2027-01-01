@@ -90,4 +90,10 @@ $historique = $requete->fetchAll(PDO::FETCH_ASSOC);
 
 <!-- d. Une page Addition avec comme titre Addition qui aura un formulaire qui fera une addition
 entre 2 nombres introduis au clavier et qui affichera la réponse. Attention on ne pourra
-introduire que des numéros. Je veux que le résultat de l’addition soit sauvegardé. -->
+introduire que des numéros. Je veux que le résultat de l’addition soit sauvegardé. 
+
+b. (Difficile) Je veux que vous reteniez en mémoire pour chaque opération mathématique, les
+2 nombres que vous aurez introduit et le résultat. Et que quand vous faites une addition
+et/ou une soustraction et/ou une division et/ou une multiplication. On voit dans votre page
+de profile ces résultats avec comme titre à chaque fois : en rose
+Exemple : Votre dernière division faite, est : nb1 divisé par nb2 donne résultat. Etc…-->

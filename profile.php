@@ -109,3 +109,7 @@ if (empty($historique)) {
     </tbody>
 </table>
 <?php } ?>
+
+<!-- h. Une page Mon profile qui aura comme titre Mon Profile, qui si vous êtes connecté il vous
+dira bienvenu votre prénom dans votre page de profile. Si vous n’êtes pas connecté il vous
+renverra vers la page de login. Ajoute une heure dynamique -->

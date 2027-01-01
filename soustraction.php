@@ -83,4 +83,14 @@ $historique = $requete->fetchAll(PDO::FETCH_ASSOC);
     </form>
 <?php endif; ?>
 
-    
+
+<!-- g. Une page Soustraction avec comme titre Soustraction qui aura un formulaire qui fera une
+soustraction entre 2 nombres introduis au clavier et qui affichera la réponse. Attention on ne
+pourra introduire que des numéros. Je veux que le résultat de la soustraction soit
+sauvegardé. Supprimer les pages précédentes
+
+b. (Difficile) Je veux que vous reteniez en mémoire pour chaque opération mathématique, les
+2 nombres que vous aurez introduit et le résultat. Et que quand vous faites une addition
+et/ou une soustraction et/ou une division et/ou une multiplication. On voit dans votre page
+de profile ces résultats avec comme titre à chaque fois : en rose
+Exemple : Votre dernière division faite, est : nb1 divisé par nb2 donne résultat. Etc… -->

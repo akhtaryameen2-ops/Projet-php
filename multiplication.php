@@ -88,4 +88,10 @@ $historique = $requete->fetchAll(PDO::FETCH_ASSOC);
 <!-- e. Une page Multiplication avec comme titre Multiplication qui aura un formulaire qui fera une
 multiplication entre 2 nombres introduis au clavier et qui affichera la réponse. Attention on
 ne pourra introduire que des numéros. Je veux que le résultat de la multiplication soit
-sauvegardé. Cette page doit contenir une partie RUST. -->
+sauvegardé. Cette page doit contenir une partie RUST. 
+
+b. (Difficile) Je veux que vous reteniez en mémoire pour chaque opération mathématique, les
+2 nombres que vous aurez introduit et le résultat. Et que quand vous faites une addition
+et/ou une soustraction et/ou une division et/ou une multiplication. On voit dans votre page
+de profile ces résultats avec comme titre à chaque fois : en rose
+Exemple : Votre dernière division faite, est : nb1 divisé par nb2 donne résultat. Etc…-->
